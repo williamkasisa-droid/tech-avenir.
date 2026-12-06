@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <meta name="theme-color" content="#060b11">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tech Avenir - À Propos">
+    <meta property="og:description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+    <title>Tech Avenir - À Propos</title>
+    <link rel="stylesheet" href="styleA_propos.css">
+    
+</head>
+<body>
+
+    <header>
+        <div class="logo">TECH<span>AVENIR</span></div>
+        <nav>
+            <a href="PAGE2.html">Accueil</a>
+            <a href="Boutique1.html" >Boutique</a>
+            <a href="Configuration.html">Configurations</a>
+            <a href="Livraison.html">Livraison</a>
+            <a href="A_propos.html" class="active">À propos</a>
+            <a href="Configuration.html" class="nav-panier-link">
+                🛒 <span id="compteur-panier">0</span>
+            </a>
+        </nav>
+    </header>
+ 
+<br>
+    
+
+    <div class="main-grid">
+
+        <div class="column-left">
+            <div class="about-card">
+                <h3 class="card-title">Notre Mission</h3>
+                <p class="card-text">
+                    Donner le pouvoir aux passionnés de technologie à travers des solutions sur mesure, performantes et durables. Nous repoussons les limites de l'assemblage informatique pour proposer des stations adaptées aux exigences de demain.
+                </p>
+            </div>
+            <div class="about-card">
+                <h3 class="card-title">Notre Atelier</h3>
+                <img loading="lazy" src="Atelier.jpg" alt="Notre Atelier" class="card-img">
+                <p class="card-text">Chaque machine est assemblée, testée et optimisée à la main par nos techniciens experts.</p>
+            </div>
+        </div>
+
+        <div class="about-card">
+            <h3 class="card-title">L'Équipe</h3>
+
+            <div id="equipe-carousel" class="equipe-carousel"></div>
+            <noscript>
+                <p style="color:#fff;">William Kasisa (directeur général), Pacifique, Tryphose, Plamedie et Déborah, nos co-fondateurs.</p>
+            </noscript>
+        </div>
+
+        <div class="column-right">
+            <div class="about-card">
+                <h3 class="card-title">Nos Valeurs</h3>
+                <p class="card-text">
+                    <strong>Intégrité :</strong> La transparence totale sur nos composants et nos prix.<br>
+                    <strong>Innovation :</strong> Rester toujours à la pointe des nouvelles architectures matérielles.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <h3 class="card-title">Contact</h3>
+                <form class="form-group" id="formContact">
+                    <input type="text" id="contact-nom" placeholder="Nom" required>
+                    <input type="email" id="contact-email" placeholder="Email" required>
+                    <textarea id="contact-message" placeholder="Message" required></textarea>
+                    <button type="submit">Envoyer par WhatsApp</button>
+                </form>
+
+                <p id="statut" style="display: none; color: #4ade80; font-weight: bold; margin-top: 10px;">
+                    ✓ WhatsApp s'ouvre : appuyez sur « Envoyer » pour transmettre votre message.
+                </p>
+
+                <script>
+                    document.getElementById('formContact').addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const nom = document.getElementById('contact-nom').value.trim();
+                        const email = document.getElementById('contact-email').value.trim();
+                        const message = document.getElementById('contact-message').value.trim();
+                        const texte = "Message depuis le site Tech Avenir\n\nNom : " + nom +
+                                      "\nEmail : " + email + "\n\n" + message;
+                        window.open("https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(texte), "_blank");
+                        this.reset();
+                        document.getElementById('statut').style.display = 'block';
+                    });
+                </script>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Tech Avenir - Tous droits réservés.
+    </footer>
+
+    <script src="panier.js"></script>
+    <script>
+    // Carrousel de l'équipe
+    //
+    // POUR MODIFIER L'ÉQUIPE : changez la liste EQUIPE ci-dessous.
+    //   nom   : le prénom (ou nom complet) affiché
+    //   role  : le titre affiché sous le nom
+    //   photo : le nom EXACT du fichier photo (même dossier que les pages), par exemple "pacifique.jpg".
+    //           Laissez "" (vide) tant que vous n'avez pas la photo : la première lettre du nom s'affiche.
+    // Pour ajouter un membre : copiez une ligne, collez-la, changez les valeurs.
+
+    const EQUIPE = [
+        // photo : remplacez le texte entre guillemets par le nom EXACT de la photo du membre
+        { nom: "William Kasisa", role: "Fondateur",                photo: "william.jpg" },
+        { nom: "Pacifique", role: "Co-fondateur / Architecte Système", photo: "pacifique.jpg" },
+        { nom: "Tryphose",  role: "Co-fondateur / Architecte Système", photo: "tryphose.jpg" },
+        { nom: "Plamedie",  role: "Co-fondateur / Innovation",         photo: ".jpg" },
+        { nom: "Déborah",   role: "Co-fondateur",                      photo: "deborah.jpg" }
+    ];
+
+    (function () {
+        function echapperTexte(t) {
+            return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const conteneur = document.getElementById('equipe-carousel');
+            if (!conteneur || !EQUIPE.length) return;
+
+            // Construction des cartes
+            const cartes = EQUIPE.map(function (m) {
+                const photo = m.photo
+                    ? '<img src="' + echapperTexte(m.photo) + '" alt="' + echapperTexte(m.nom) + '" loading="lazy">'
+                    : '<div class="equipe-initiales">' + echapperTexte(m.nom.trim().charAt(0).toUpperCase()) + '</div>';
+                return '<div class="equipe-slide">' +
+                           '<div class="equipe-photo">' + photo + '</div>' +
+                           '<h4>' + echapperTexte(m.nom) + '</h4>' +
+                           '<p>' + echapperTexte(m.role) + '</p>' +
+                       '</div>';
+            }).join('');
+
+            const points = EQUIPE.map(function (m, i) {
+                return '<button type="button" class="equipe-point" aria-label="Membre ' + (i + 1) + '"></button>';
+            }).join('');
+
+            conteneur.innerHTML =
+                '<div class="equipe-piste">' + cartes + '</div>' +
+                '<div class="equipe-controles">' +
+                    '<button type="button" class="equipe-fleche" aria-label="Précédent">‹</button>' +
+                    '<div class="equipe-points">' + points + '</div>' +
+                    '<button type="button" class="equipe-fleche" aria-label="Suivant">›</button>' +
+                '</div>';
+
+            // Photo introuvable : on affiche la première lettre du prénom à la place
+        conteneur.querySelectorAll('.equipe-photo img').forEach(function (img, i) {
+            function remplacer() {
+                const lettre = document.createElement('div');
+                lettre.className = 'equipe-initiales';
+                lettre.textContent = EQUIPE[i].nom.trim().charAt(0).toUpperCase();
+                img.replaceWith(lettre);
+            }
+            img.addEventListener('error', remplacer);
+            if (img.complete && img.naturalWidth === 0) remplacer();
+        });
+
+        const piste = conteneur.querySelector('.equipe-piste');
+            const slides = Array.from(conteneur.querySelectorAll('.equipe-slide'));
+            const dots = Array.from(conteneur.querySelectorAll('.equipe-point'));
+            const fleches = conteneur.querySelectorAll('.equipe-fleche');
+            let courant = 0;
+
+            function indexLePlusProche() {
+                const centre = piste.scrollLeft + piste.clientWidth / 2;
+                let meilleur = 0;
+                let ecart = Infinity;
+                slides.forEach(function (s, i) {
+                    const e = Math.abs(s.offsetLeft + s.offsetWidth / 2 - centre);
+                    if (e < ecart) { ecart = e; meilleur = i; }
+                });
+                return meilleur;
+            }
+
+            function marquerActif(i) {
+                courant = i;
+                slides.forEach(function (s, k) { s.classList.toggle('actif', k === i); });
+                dots.forEach(function (d, k) { d.classList.toggle('actif', k === i); });
+            }
+
+            function aller(i) {
+                i = (i + slides.length) % slides.length;
+                const s = slides[i];
+                piste.scrollTo({ left: s.offsetLeft + s.offsetWidth / 2 - piste.clientWidth / 2, behavior: 'smooth' });
+                marquerActif(i);
+            }
+
+            let attente = false;
+            piste.addEventListener('scroll', function () {
+                if (attente) return;
+                attente = true;
+                requestAnimationFrame(function () {
+                    marquerActif(indexLePlusProche());
+                    attente = false;
+                });
+            });
+
+            dots.forEach(function (d, i) { d.addEventListener('click', function () { arreter(); aller(i); }); });
+            fleches[0].addEventListener('click', function () { arreter(); aller(courant - 1); });
+            fleches[1].addEventListener('click', function () { arreter(); aller(courant + 1); });
+
+            // Défilement automatique (s'arrête dès que la personne touche le carrousel)
+            let minuterie = null;
+            function arreter() { if (minuterie) { clearInterval(minuterie); minuterie = null; } }
+            const reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduit && slides.length > 1) {
+                minuterie = setInterval(function () { aller(courant + 1); }, 4000);
+                ['pointerdown', 'touchstart', 'wheel', 'mouseenter'].forEach(function (ev) {
+                    conteneur.addEventListener(ev, arreter, { passive: true });
+                });
+            }
+
+            marquerActif(0);
+        });
+    })();
+    </script>
+</body>
+</html>

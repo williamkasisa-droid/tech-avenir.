@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+ 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #D8F3F8;
+            color: #ffffff;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* En-tête identique aux autres pages */
+        header {
+            background-color: rgba(6, 11, 17, 0.85);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+ 
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: 3px;
+            color: #5ca2df;
+            text-shadow: 0 0 10px rgba(92, 162, 223, 0.4);
+            line-height: 1;
+        }
+        .logo span {
+            color: #2563eb;
+            display: block;
+            font-size: 20px;
+        }
+
+        nav a {
+            margin-left: 30px;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a.active {
+            color: #ffffff;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 4px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin: 20px 0;
+        }
+
+       
+        .main-grid {
+            display: grid;
+            /* Crée 3 colonnes de largeur identique (1fr = 1 part égale de l'écran) */
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px; /* Espace de 25px entre chaque bloc de la grille */
+            max-width: 1440px;
+            width: 95%;
+            margin: 0 auto 40px auto;
+            flex-grow: 1;
+        }
+
+        /* Style commun à toutes les "cartes" / sections de la page */
+        .about-card {
+            background-color: rgb(45, 79, 97);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding-bottom: 8px;
+        }
+
+        .card-text {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Structures internes spécifiques */
+        .column-left, .column-right {
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Espace vertical entre les blocs empilés */
+        }
+
+        /* Style des images intégrées */
+        .card-img {
+            width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            max-height: 200px;
+        }
+
+        .team-names-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Sépare les noms en deux colonnes */
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .member-info h4 {
+            font-size: 15px;
+            color: #ffffff;
+        }
+
+        .member-info p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group input, .form-group textarea {
+            background-color: #0b131a;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group button  {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover { background-color: #1d4ed8; }
+
+        footer {
+            background-color: #060b11;
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+
+/* ===== VERSION MOBILE ===== */
+@media (max-width: 900px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 4%;
+    }
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 14px;
+    }
+    nav a {
+        margin: 0;
+    }
+    .team-names-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   CARROUSEL DE L'ÉQUIPE
+   ========================================================================== */
+.equipe-carousel {
+    min-width: 0;
+    margin: 5px 0;
+}
+
+.equipe-piste {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 18px 10%;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    position: relative;
+}
+
+.equipe-piste::-webkit-scrollbar {
+    display: none;
+}
+
+.equipe-slide {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 20px;
+    padding: 24px 14px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    transform: scale(0.9);
+    opacity: 0.55;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.equipe-slide.actif {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.equipe-photo {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 3px dashed #3b82f6;
+    padding: 5px;
+}
+
+.equipe-photo img,
+.equipe-initiales {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.equipe-initiales {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2563eb, #1e3a8a);
+    color: #ffffff;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.equipe-slide h4 {
+    font-size: 1.15rem;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.equipe-slide p {
+    font-size: 0.9rem;
+    color: #2563eb;
+}
+
+.equipe-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.equipe-fleche {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #ffffff;
+    color: #1e3a8a;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.equipe-points {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.equipe-point {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: width 0.3s, background 0.3s;
+}
+
+.equipe-point.actif {
+    width: 28px;
+    background: #3b82f6;
+}
+
+/* Empêche le carrousel d'élargir la page (la grille peut rétrécir) */
+.main-grid > * {
+    min-width: 0;
+}

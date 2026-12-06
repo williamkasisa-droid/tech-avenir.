@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <meta name="theme-color" content="#060b11">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tech Avenir - Paiement mobile">
+    <meta property="og:description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+    <title>Tech Avenir - Paiement mobile</title>
+    <link rel="stylesheet" href="styleBoutique.css">
+    <style>
+        .info-container { max-width: 1000px; 
+            margin: 40px auto; 
+            padding: 24px; background: #ffffff; 
+            color: #111111; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .info-container h3 { margin: 24px 0 8px; 
+            color: #1e3a8a; }
+        .info-container p, .info-container li { line-height: 1.6; 
+            margin-bottom: 8px; }
+        .info-container ol { 
+            padding-left: 22px; }
+        .pay-hero { background: linear-gradient(135deg, #1e3a8a, #2563eb 55%, #0ea5e9); 
+            color: #fff; 
+            text-align: center; 
+            padding: 40px 20px; 
+            margin-top: 10px; }
+        .pay-hero h2 { 
+            font-size: 1.8rem; 
+            margin-bottom: 10px; }
+        .pay-hero p { 
+            max-width: 640px; 
+            margin: 0 auto; 
+            opacity: 0.95; 
+            line-height: 1.5; }
+        .pay-main { 
+            margin-top: 24px; }
+        .pay-titre { 
+            margin: 28px 0 10px !important; 
+            color: #1e3a8a; }
+        .pay-titre:first-child { 
+            margin-top: 0 !important; }
+        .pay-note { 
+            font-size: 0.9rem; 
+            color: #64748b; }
+
+        .pay-choix { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 12px; }
+        .choix { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 8px; border: 2px solid #e2e8f0; border-radius: 12px; background: #fff; cursor: pointer; font-family: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
+        .choix:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+        .choix.actif { border-color: var(--c); box-shadow: 0 6px 18px rgba(0,0,0,0.15); background: #fffdfb; }
+        .choix-logo { height: 52px; display: flex; align-items: center; justify-content: center; }
+        .logo-img { max-height: 48px; max-width: 110px; object-fit: contain; }
+        .logo-img.grand { max-height: 44px; }
+        .logo-badge { display: inline-block; color: #fff; font-weight: 800; padding: 10px 14px; border-radius: 10px; font-size: 0.95rem; text-align: center; line-height: 1.1; }
+        .logo-badge.grand { font-size: 1rem; }
+        .choix-nom { font-weight: 700; color: #0f172a; }
+        .choix-sous { font-size: 0.8rem; color: #64748b; }
+
+        .demo { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; margin: 14px 0; }
+        .demo-tel-zone { display: flex; justify-content: center; }
+        .tel { width: 250px; height: 470px; background: #0f172a; border-radius: 38px; padding: 12px; position: relative; box-shadow: 0 14px 34px rgba(0,0,0,0.3); }
+        .tel-encoche { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 90px; height: 20px; background: #0f172a; border-radius: 0 0 14px 14px; z-index: 3; }
+        .tel-ecran { width: 100%; height: 100%; background: #f8fafc; border-radius: 28px; overflow: hidden; position: relative; color: #0f172a; font-size: 14px; }
+        .ecran-anim { height: 100%; animation: apparait .45s ease; }
+        @keyframes apparait { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+        .ec-barre { background: var(--c); color: #fff; padding: 30px 14px 12px; font-weight: 700; text-align: center; }
+        .ec-barre.wa { background: #128c7e; }
+        .ec-menu { list-style: none; padding: 10px 12px; margin: 0; }
+        .ec-menu li { padding: 14px 12px; border-bottom: 1px solid #e2e8f0; position: relative; border-radius: 8px; }
+        .ec-menu li.cible { background: #f1f5f9; background: color-mix(in srgb, var(--c) 14%, white); font-weight: 700; border: 2px solid var(--c); }
+        .doigt { position: absolute; right: 8px; top: 8px; font-size: 1.4rem; animation: tap 1s infinite; }
+        @keyframes tap { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-6px,-6px); } }
+        .ec-corps { padding: 18px 14px; }
+        .ec-corps.centre { text-align: center; padding-top: 40px; }
+        .ec-label { font-size: 0.78rem; color: #64748b; margin: 10px 0 6px; text-transform: uppercase; letter-spacing: .04em; }
+        .ec-champ { border: 2px solid var(--c); border-radius: 10px; padding: 12px; background: #fff; font-size: 1.1rem; font-weight: 700; min-height: 46px; display: flex; align-items: center; }
+        .ec-champ.gros { font-size: 1.5rem; }
+        .tape { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; animation: ecrit 1.8s steps(14) .3s forwards; }
+        .tape.court { animation-duration: .9s; animation-timing-function: steps(6); }
+        @keyframes ecrit { to { width: 14ch; } }
+        .tape.court { }
+        .curseur { width: 2px; height: 1.4em; background: var(--c); margin-left: 3px; animation: clignote 1s infinite; }
+        @keyframes clignote { 50% { opacity: 0; } }
+        .ec-aide { font-size: 0.8rem; color: #64748b; margin-top: 8px; }
+        .ec-ligne { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.85rem; }
+        .ec-ligne span { color: #64748b; }
+        .cible-nom { background: #f1f5f9; background: color-mix(in srgb, var(--c) 16%, white); border: 2px solid var(--c); border-radius: 6px; padding: 1px 6px; }
+        .pin { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+        .pin i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--c); display: block; animation: remplit .3s forwards; }
+        .pin i:nth-child(1) { animation-delay: .6s; } .pin i:nth-child(2) { animation-delay: 1s; } .pin i:nth-child(3) { animation-delay: 1.4s; } .pin i:nth-child(4) { animation-delay: 1.8s; }
+        @keyframes remplit { to { background: var(--c); } }
+        .ok { width: 84px; height: 84px; margin: 0 auto 14px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 2.8rem; display: flex; align-items: center; justify-content: center; animation: pop .6s ease; }
+        @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        .ec-titre { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+        .ec-chat { padding: 16px 12px; background: #e5ddd5; height: calc(100% - 66px); display: flex; flex-direction: column; justify-content: space-between; }
+        .bulle { background: #dcf8c6; border-radius: 12px 12px 0 12px; padding: 10px; margin-left: 24px; font-size: 0.85rem; line-height: 1.4; box-shadow: 0 1px 2px rgba(0,0,0,0.15); animation: apparait .6s ease; }
+        .capture { background: #fff; border-radius: 8px; padding: 22px 8px; text-align: center; margin-bottom: 8px; font-weight: 600; color: #475569; }
+        .envoyer { align-self: flex-end; background: #25D366; color: #fff; font-weight: 700; padding: 9px 16px; border-radius: 20px; font-size: 0.85rem; animation: tap 1s infinite; }
+
+        .demo-etapes { list-style: none; padding: 0 !important; margin: 0 0 14px; }
+        .demo-etapes li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; cursor: pointer; margin-bottom: 6px !important; transition: background .2s; }
+        .demo-etapes li:hover { background: #f1f5f9; }
+        .demo-etapes li.actif { background: #eff6ff; background: color-mix(in srgb, var(--c) 12%, white); }
+        .demo-etapes .num { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #cbd5e1; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+        .demo-etapes li.actif .num { background: var(--c); }
+        .demo-etapes li.fait .num { background: #16a34a; }
+        .demo-etapes .txt b { display: block; }
+        .demo-etapes .txt small { display: block; margin-top: 4px; color: #475569; line-height: 1.45; font-size: 0.88rem; }
+        .demo-etapes .txt small.prog { color: var(--c); font-weight: 700; text-transform: uppercase; font-size: 0.72rem; letter-spacing: .05em; margin-top: 2px; }
+        .demo-controles { display: flex; gap: 8px; flex-wrap: wrap; }
+        .demo-controles button { padding: 9px 14px; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600; color: #1e3a8a; }
+        .demo-controles button:hover { background: #eff6ff; }
+
+        .pay-carte { border: 2px solid var(--c, #2563eb); border-radius: 14px; padding: 18px; background: #fafcff; }
+        .carte-tete { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; margin-bottom: 8px; }
+        .pay-carte dl { margin: 8px 0 14px; }
+        .pay-carte dt { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+        .pay-carte dd { margin: 2px 0 10px; font-size: 1.1rem; }
+        .copier { margin-left: 8px; padding: 4px 10px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; font-family: inherit; font-size: 0.8rem; }
+        .btn-paye { display: inline-block; background: #25D366; color: #fff; padding: 12px 20px; border-radius: 8px; font-weight: 700; }
+        .pay-parcours { padding-left: 22px; }
+        .attention { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 14px 16px; margin-top: 20px; }
+        .attention ul { padding-left: 20px; }
+        .attention li { margin-bottom: 6px; }
+        .faq { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; background: #fafcff; }
+        .faq summary { cursor: pointer; font-weight: 600; }
+        .faq p { margin-top: 8px; }
+
+        @media (max-width: 768px) {
+            .pay-hero { padding: 28px 16px; }
+            .pay-hero h2 { font-size: 1.4rem; }
+            .pay-choix { gap: 8px; }
+            .choix { padding: 12px 4px; }
+            .choix-sous { display: none; }
+            .demo { grid-template-columns: 1fr; gap: 18px; }
+            .demo-etapes li:not(.actif) { display: none; }
+            .demo-etapes li.actif { cursor: default; }
+            .tel { width: 236px; height: 440px; }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 12px; padding: 14px 4%; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
+            .info-container { margin: 15px 10px; padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TECH<span>AVENIR</span></div>
+        <nav>
+            <a href="PAGE2.html">Accueil</a>
+            <a href="Boutique1.html">Boutique</a>
+            <a href="Configuration.html">Configurations</a>
+            <a href="Livraison.html">Livraison</a>
+            <a href="Paiement.html" class="active">Paiement</a>
+            <a href="A_propos.html">À propos</a>
+            <a href="Configuration.html" class="nav-panier-link">
+                🛒 <span id="compteur-panier">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <section class="pay-hero">
+        <h2>💳 Payez simplement avec votre téléphone</h2>
+        <p>Orange Money, Airtel Money ou M-Pesa : choisissez votre mode de paiement et suivez la démonstration pas à pas.</p>
+    </section>
+
+    <div class="info-container pay-main">
+
+        <h3 class="pay-titre">1. Choisissez votre mode de paiement</h3>
+        <div class="pay-choix" id="pay-choix"></div>
+
+        <h3 class="pay-titre">2. Regardez comment faire</h3>
+        <p class="pay-note">Démonstration simplifiée : les écrans de votre téléphone peuvent être un peu différents selon votre opérateur.</p>
+
+        <div class="demo">
+            <div class="demo-tel-zone">
+                <div class="tel">
+                    <div class="tel-encoche"></div>
+                    <div class="tel-ecran" id="tel-ecran"></div>
+                </div>
+            </div>
+
+            <div class="demo-texte">
+                <ol class="demo-etapes" id="demo-etapes"></ol>
+                <div class="demo-controles">
+                    <button type="button" id="btn-prec" aria-label="Étape précédente">‹ Précédent</button>
+                    <button type="button" id="btn-lecture" aria-label="Lecture ou pause">⏸ Pause</button>
+                    <button type="button" id="btn-suiv" aria-label="Étape suivante">Suivant ›</button>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="pay-titre">3. Payez, puis prévenez-nous</h3>
+        <div class="pay-carte" id="pay-carte"></div>
+
+        <h3 class="pay-titre">Les étapes de votre commande</h3>
+        <ol class="pay-parcours">
+            <li>Passez votre commande depuis le panier (« Commander par WhatsApp »).</li>
+            <li>Nous vous confirmons le total à payer sur WhatsApp.</li>
+            <li>Payez ce montant avec le mode de votre choix.</li>
+            <li>Envoyez-nous la preuve de paiement sur WhatsApp.</li>
+            <li>Nous confirmons la réception, puis nous préparons votre livraison.</li>
+        </ol>
+
+        <div class="attention">
+            <strong>⚠️ Pour payer en toute sécurité</strong>
+            <ul>
+                <li>Payez seulement après avoir reçu la confirmation du total sur WhatsApp.</li>
+                <li>Vérifiez toujours le numéro et le nom du bénéficiaire avant de confirmer.</li>
+                <li>Ne donnez jamais votre code secret (PIN) à personne, même à nous.</li>
+                <li>Gardez votre preuve de paiement jusqu'à la livraison.</li>
+            </ul>
+        </div>
+
+        <h3 class="pay-titre">Questions fréquentes</h3>
+        <details class="faq"><summary>Je me suis trompé de numéro, que faire ?</summary>
+            <p>Contactez tout de suite le service client de votre opérateur, puis écrivez-nous sur WhatsApp avec votre preuve de paiement.</p></details>
+        <details class="faq"><summary>Dois-je payer avant d'envoyer ma commande ?</summary>
+            <p>Non. Envoyez d'abord votre commande par WhatsApp, attendez que nous confirmions le total, puis payez.</p></details>
+        <details class="faq"><summary>Que faire après le paiement ?</summary>
+            <p>Faites une capture d'écran du message de confirmation et envoyez-la nous sur WhatsApp avec votre nom.</p></details>
+    </div>
+
+    <footer>
+        &copy; 2026 Tech Avenir - Tous droits réservés.
+    </footer>
+
+    <script src="panier.js"></script>
+    <script>
+        // ====================================================================
+        // À MODIFIER : vos informations de paiement
+        //   numero : le numéro du compte de la boutique (laissez "" si vous ne voulez pas l'afficher)
+        //   nom    : le nom du compte, tel qu'il s'affiche chez l'opérateur
+        //   logo   : le nom EXACT du fichier du logo officiel (même dossier que les pages).
+        //            S'il est introuvable, le site affiche un badge de couleur avec le nom.
+        // ====================================================================
+        const PAIEMENT = {
+            orange: { titre: "Orange Money", sous: "Orange",          couleur: "#ff7900", logo: "logo-orange-money.png", numero: "", nom: "" },
+            airtel: { titre: "Airtel Money", sous: "Airtel",          couleur: "#e40000", logo: "logo-airtel-money.png", numero: "", nom: "" },
+            mpesa:  { titre: "M-Pesa",       sous: "Vodacom",         couleur: "#3aa935", logo: "logo-mpesa.png",        numero: "", nom: "" }
+        };
+        const MONTANT_EXEMPLE = "150 $";
+    </script>
+    <script>
+        (function () {
+            function esc(t) {
+                return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+            const cles = Object.keys(PAIEMENT);
+            let mode = cles[0];
+            let etape = 0;
+            let minuterie = null;
+
+            const elChoix = document.getElementById('pay-choix');
+            const elEcran = document.getElementById('tel-ecran');
+            const elEtapes = document.getElementById('demo-etapes');
+            const elCarte = document.getElementById('pay-carte');
+            const btnLecture = document.getElementById('btn-lecture');
+
+            function logoHtml(cle, grand) {
+                const m = PAIEMENT[cle];
+                const badge = '<span class="logo-badge' + (grand ? ' grand' : '') + '" style="background:' + m.couleur + '">' + esc(m.titre) + '</span>';
+                if (!m.logo) return badge;
+                return '<img class="logo-img' + (grand ? ' grand' : '') + '" src="' + esc(m.logo) + '" alt="' + esc(m.titre) + '" data-badge="' + esc(cle) + '">';
+            }
+
+            function reparerLogos(racine) {
+                racine.querySelectorAll('img.logo-img').forEach(function (img) {
+                    function remplacer() {
+                        const cle = img.getAttribute('data-badge');
+                        const grand = img.classList.contains('grand');
+                        const span = document.createElement('span');
+                        span.className = 'logo-badge' + (grand ? ' grand' : '');
+                        span.style.background = PAIEMENT[cle].couleur;
+                        span.textContent = PAIEMENT[cle].titre;
+                        img.replaceWith(span);
+                    }
+                    img.addEventListener('error', remplacer);
+                    if (img.complete && img.naturalWidth === 0) remplacer();
+                });
+            }
+
+            // ---------- Choix du mode ----------
+            function dessinerChoix() {
+                elChoix.innerHTML = cles.map(function (cle) {
+                    const m = PAIEMENT[cle];
+                    return '<button type="button" class="choix' + (cle === mode ? ' actif' : '') + '" data-mode="' + cle + '" style="--c:' + m.couleur + '">' +
+                               '<span class="choix-logo">' + logoHtml(cle, false) + '</span>' +
+                               '<span class="choix-nom">' + esc(m.titre) + '</span>' +
+                               '<span class="choix-sous">' + (cle === 'mpesa' ? 'par Vodacom' : 'Mobile money') + '</span>' +
+                           '</button>';
+                }).join('');
+                reparerLogos(elChoix);
+                elChoix.querySelectorAll('.choix').forEach(function (b) {
+                    b.addEventListener('click', function () { choisir(b.getAttribute('data-mode')); });
+                });
+            }
+
+            // ---------- Écrans du téléphone ----------
+            function infosAffichees() {
+                const m = PAIEMENT[mode];
+                return {
+                    titre: m.titre,
+                    numero: m.numero || '0XX XXX XXXX',
+                    nom: m.nom || 'Nom de la boutique'
+                };
+            }
+
+            function etapes() {
+                const i = infosAffichees();
+                return [
+                    { court: 'Ouvrez le menu ou l’application',
+                      texte: 'Ouvrez l’application ' + i.titre + ' (ou le menu de votre opérateur) et choisissez « Envoyer de l’argent ».',
+                      ecran: '<div class="ec-barre">' + esc(i.titre) + '</div>' +
+                             '<ul class="ec-menu"><li>Solde</li><li class="cible">Envoyer de l’argent <span class="doigt">👆</span></li><li>Retrait</li><li>Acheter du crédit</li></ul>' },
+                    { court: 'Entrez le numéro de la boutique',
+                      texte: 'Tapez le numéro de la boutique, tel qu’il est affiché dans la carte « Payer » plus bas.',
+                      ecran: '<div class="ec-barre">Envoyer de l’argent</div>' +
+                             '<div class="ec-corps"><div class="ec-label">Numéro du bénéficiaire</div>' +
+                             '<div class="ec-champ"><span class="tape">' + esc(i.numero) + '</span></div></div>' },
+                    { court: 'Entrez le montant exact',
+                      texte: 'Tapez exactement le montant que nous vous avons confirmé sur WhatsApp.',
+                      ecran: '<div class="ec-barre">Envoyer de l’argent</div>' +
+                             '<div class="ec-corps"><div class="ec-label">Montant</div>' +
+                             '<div class="ec-champ gros"><span class="tape court">' + esc(MONTANT_EXEMPLE) + '</span><span class="curseur"></span></div>' +
+                             '<div class="ec-aide">Exemple de montant</div></div>' },
+                    { court: 'Vérifiez le nom, puis tapez votre code secret',
+                      texte: 'Vérifiez que le nom affiché est bien celui de la boutique, puis tapez votre code secret. Ne le donnez à personne.',
+                      ecran: '<div class="ec-barre">Confirmation</div>' +
+                             '<div class="ec-corps"><div class="ec-ligne"><span>Bénéficiaire</span><b class="cible-nom">' + esc(i.nom) + '</b></div>' +
+                             '<div class="ec-ligne"><span>Numéro</span><b>' + esc(i.numero) + '</b></div>' +
+                             '<div class="ec-ligne"><span>Montant</span><b>' + esc(MONTANT_EXEMPLE) + '</b></div>' +
+                             '<div class="ec-label">Code secret</div>' +
+                             '<div class="pin"><i></i><i></i><i></i><i></i></div></div>' },
+                    { court: 'Le transfert est confirmé',
+                      texte: 'Vous recevez un message de confirmation. Gardez-le ou faites une capture d’écran.',
+                      ecran: '<div class="ec-barre">' + esc(i.titre) + '</div>' +
+                             '<div class="ec-corps centre"><div class="ok">✔</div><div class="ec-titre">Transfert réussi</div>' +
+                             '<div class="ec-aide">' + esc(MONTANT_EXEMPLE) + ' envoyé à ' + esc(i.nom) + '</div></div>' },
+                    { court: 'Envoyez la preuve sur WhatsApp',
+                      texte: 'Envoyez-nous la capture d’écran sur WhatsApp, avec votre nom. Nous confirmons la réception.',
+                      ecran: '<div class="ec-barre wa">Tech Avenir</div>' +
+                             '<div class="ec-chat"><div class="bulle"><div class="capture">🧾 Capture du paiement</div>' +
+                             'J’ai payé par ' + esc(i.titre) + '. Montant : ' + esc(MONTANT_EXEMPLE) + '</div>' +
+                             '<div class="envoyer">Envoyer ➤</div></div>' }
+                ];
+            }
+
+            function dessinerDemo() {
+                const liste = etapes();
+                elEcran.style.setProperty('--c', PAIEMENT[mode].couleur);
+                elEcran.innerHTML = '<div class="ecran-anim" key="' + etape + '">' + liste[etape].ecran + '</div>';
+                elEtapes.innerHTML = liste.map(function (e, k) {
+                    return '<li class="' + (k === etape ? 'actif' : (k < etape ? 'fait' : '')) + '" data-k="' + k + '">' +
+                               '<span class="num">' + (k + 1) + '</span>' +
+                               '<span class="txt"><b>' + esc(e.court) + '</b>' + (k === etape ? '<small class="prog">Étape ' + (k + 1) + ' sur ' + liste.length + '</small><small>' + esc(e.texte) + '</small>' : '') + '</span></li>';
+                }).join('');
+                elEtapes.querySelectorAll('li').forEach(function (li) {
+                    li.addEventListener('click', function () { arreter(); aller(Number(li.getAttribute('data-k'))); });
+                });
+                elEtapes.style.setProperty('--c', PAIEMENT[mode].couleur);
+            }
+
+            function aller(k) {
+                const n = etapes().length;
+                etape = (k + n) % n;
+                dessinerDemo();
+            }
+
+            // ---------- Carte "Payer" ----------
+            function dessinerCarte() {
+                const m = PAIEMENT[mode];
+                const num = m.numero ? '<b>' + esc(m.numero) + '</b>' : '<b>communiqué sur WhatsApp</b>';
+                const nom = m.nom ? '<b>' + esc(m.nom) + '</b>' : '<b>communiqué sur WhatsApp</b>';
+                const message = 'Bonjour Tech Avenir, j\'ai effectué mon paiement par ' + m.titre + '.\nMontant : \nNom du client : \nProduits commandés : ';
+                const lien = 'https://wa.me/' + NUMERO_WHATSAPP + '?text=' + encodeURIComponent(message);
+                elCarte.style.setProperty('--c', m.couleur);
+                elCarte.innerHTML =
+                    '<div class="carte-tete">' + logoHtml(mode, true) + '<span>Payer avec ' + esc(m.titre) + '</span></div>' +
+                    '<dl><dt>Numéro de la boutique</dt><dd>' + num + (m.numero ? ' <button type="button" class="copier" id="btn-copier">Copier</button>' : '') + '</dd>' +
+                    '<dt>Nom du compte</dt><dd>' + nom + '</dd></dl>' +
+                    '<a class="btn-paye" href="' + lien + '" target="_blank" rel="noopener">💬 J’ai payé par ' + esc(m.titre) + '</a>';
+                reparerLogos(elCarte);
+                const bc = document.getElementById('btn-copier');
+                if (bc) bc.addEventListener('click', function () {
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(m.numero).then(function () { bc.textContent = 'Copié ✔'; setTimeout(function () { bc.textContent = 'Copier'; }, 1800); });
+                    }
+                });
+            }
+
+            // ---------- Lecture automatique ----------
+            function demarrer() {
+                arreter();
+                minuterie = setInterval(function () { aller(etape + 1); }, 4200);
+                btnLecture.textContent = '⏸ Pause';
+            }
+            function arreter() {
+                if (minuterie) { clearInterval(minuterie); minuterie = null; }
+                btnLecture.textContent = '▶ Lecture';
+            }
+
+            function choisir(cle) {
+                mode = cle;
+                etape = 0;
+                dessinerChoix();
+                dessinerDemo();
+                dessinerCarte();
+                demarrer();
+            }
+
+            document.getElementById('btn-prec').addEventListener('click', function () { arreter(); aller(etape - 1); });
+            document.getElementById('btn-suiv').addEventListener('click', function () { arreter(); aller(etape + 1); });
+            btnLecture.addEventListener('click', function () { if (minuterie) arreter(); else demarrer(); });
+
+            dessinerChoix();
+            dessinerDemo();
+            dessinerCarte();
+            const reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduit) arreter(); else demarrer();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <title>Tech Avenir - Page Boutique</title>
+    <link rel="stylesheet" href="styleBoutique.css">    
+</head>
+<body>
+ 
+    <!-- 1. BARRE DE NAVIGATION -->
+    <header>
+        <div class="logo">TECH<span>AVENIR</span></div>
+        <nav>
+            <a href="PAGE2.html">Accueil</a>
+            <a href="Boutique1.html" class="active">Boutique</a>
+            <a href="Configuration.html">Configurations</a>
+            <a href="Livraison.html">Livraison</a>
+            <a href="Paiement.html">Paiement</a>
+            <a href="A_propos.html">À propos</a>
+            <a href="Configuration.html" class="panier-link">🛒
+                <span id="compteur-panier">0</span>
+            </a>
+               
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- 2. TITRE BANNIÈRE -->
+    
+ 
+    <!-- ZONE PRINCIPALE DE LA BOUTIQUE -->
+    <div class="shop-container">
+ 
+        <!-- 3. SIDEBAR DES FILTRES (Gauche) -->
+        <aside class="sidebar">
+            <div class="filter-section">
+                <div class="filter-title">Catégorie</div>
+                <select class="select-box">
+                    <option>Gaming / Bureautique</option>
+                </select>
+            </div>
+ 
+            <div class="filter-section">
+                <label class="filter-option">
+                    <a href="Boutique1.html"><input type="radio" name="cat" > PC Portables</a>
+                </label>
+                <label class="filter-option">
+                <a href="Boutique2.html"><input type="radio" name="cat" checked> PC de Bureau</a>
+                            </label>
+                <label class="filter-option">
+                <a href="Boutique3.html"><input type="radio" name="cat"> Accessoires</a>
+                </label>
+            </div>
+ 
+ 
+            <div class="sidebar-divider" style="border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;"></div>
+ 
+            <div class="filter-section">
+                <div class="filter-title">Marque</div>
+                <select class="select-box">
+                    <option>Tous</option>
+                    <option>HP</option>
+                    <option>Dell</option>
+                    <option>Acer</option>
+                    <option>Asus</option>
+                    <option>MSI</option>
+                    <option>Lenovo</option>
+                    <option>Samsung</option>
+                    <option>Razer</option>
+                    <option>Apple</option>
+                    <option>Sony</option>
+                </select>
+            </div>
+ 
+            <div class="filter-section">
+                <div class="filter-title">Prix</div>
+                <div class="price-slider-container">
+                    <input type="range" class="range-slider" min="1000" max="3000" value="2500">
+                    <div class="price-labels">
+                        <span>$1899</span>
+                        <span>$2499</span>
+                    </div>
+                </div>
+            </div>
+ 
+            
+        </aside>
+ 
+        <!-- 4. SECTION GRILLE DES PRODUITS (Droite) -->
+        <main class="products-section">
+            <div class="products-grid">
+               
+                <!-- Produit 1 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="hp intel.png" alt="pc du bureau"></div>
+                    <h3 class="product-title">HP intel</h3>
+                    <p class="product-desc">ProOne 440 G9</p>
+                    <div class="product-meta">
+                        <span class="product-price">$225</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('HP Intel', 'HP Intel ProOne 440 G9', 225)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 2 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="hp-290-g4-i3.webp" alt="PC bureau hp2"></div>
+                    <h3 class="product-title">HP</h3>
+                    <p class="product-desc">I3 290</p>
+                    <div class="product-meta">
+                        <span class="product-price">$660</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('HP I3', 'HP I3 290', 660)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 3 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="samsung.jpg" alt="PC de bureau"></div>
+                    <h3 class="product-title">Samsung One 7</h3>
+                    <p class="product-desc">Intel 5125H, Core Ultra 5225H</p>
+                    <div class="product-meta">
+                        <span class="product-price">$1000</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Samsung', 'Samsung Intel 512H', 1000)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 4 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="ACER BUREAU.jpg" alt="PC de bureau"></div>
+                    <h3 class="product-title">Acer pc de bureau</h3>
+                    <p class="product-desc">Veriton i3 8e Gén., 4 Go</p>
+                    <div class="product-meta">
+                        <span class="product-price">$200</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Acer', 'Acer version I3', 200)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 5 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="acer-aspire-x3900-2k7s-1-768x512.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">Acer </h3>
+                    <p class="product-desc">Aspire X3900</p>
+                    <div class="product-meta">
+                        <span class="product-price">$500</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Acer', 'Acer Aspir X3900', 500)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 6 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="pc-de-bureau-lenovo-s510-dual-core-4go.jpg" alt="PC de bureau"></div>
+                    <h3 class="product-title">LENOVO S510</h3>
+                    <p class="product-desc">DUAL CORE / 4GO</p>
+                    <div class="product-meta">
+                        <span class="product-price">$99</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Lenovo', 'Lenovo S510', 99)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 7 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="positivo.jpg" alt="PC Fixe"></div>
+                    <h3 class="product-title">Ordinateur Positivo</h3>
+                    <p class="product-desc">Intel, Dual core 4GB</p>
+                    <div class="product-meta">
+                        <span class="product-price">$249</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Positivo', 'Ordinateur Positivo', 249)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 8 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="pc-all-in-one-asus-a5702-i5-13gen-16go-512go-ssd-windows-11.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">Pc All one Asus</h3>
+                    <p class="product-desc">A5702 I5 13Gèn</p>
+                    <div class="product-meta">
+                        <span class="product-price">$250</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Asus All One', 'Pc All One Asus', 250)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 9 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="monitor.jpg" alt="Écran"></div>
+                    <h3 class="product-title">hp Monitor M</h3>
+                    <p class="product-desc">Core i9, RTX 4080</p>
+                    <div class="product-meta">
+                        <span class="product-price">$600</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Monitor', 'HP Monitor', 600)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 10 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="apple-imac.png" alt="PC Fixe"></div>
+                    <h3 class="product-title">Apple </h3>
+                    <p class="product-desc">iMac 21.5"</p>
+                    <div class="product-meta">
+                        <span class="product-price">$300</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Apple', 'Apple Imac 21.5', 300)">Ajouter au Panier</button>
+                </div>
+            <!--produit 11-->
+            <div class="product-card">
+                    <div class="product-img-box"><img src="microsoft-surface-studio-4.jpg" alt="PC Fixe"></div>
+                    <h3 class="product-title">MICROSOFT</h3>
+                    <p class="product-desc">Core 17 / 1TO</p>
+                    <div class="product-meta">
+                        <span class="product-price">$350</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('MICROSOFT', 'MICROSOFT Core 17', 350)">Ajouter au Panier</button>
+                </div>
+                <!--produit 12-->
+            <div class="product-card">
+                    <div class="product-img-box"><img src="gamer Ryzer.jpg" alt="PC Fixe"></div>
+                    <h3 class="product-title">PC Gamer G1</h3>
+                    <p class="product-desc">AMD Ryzen</p>
+                    <div class="product-meta">
+                        <span class="product-price">$2499</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('PC GAMER', 'Pc Gamer AMD Ryzen', 2499)">Ajouter au Panier</button>
+                </div>
+ 
+            </div>
+            
+            <!-- 5. SYSTEME DE PAGINATION (Bas) -->
+            <div class="pagination">
+                <span>Page:</span>
+                <a href="Boutique1.html"><span class="pagination-btn ">1</span>
+                </a>                
+                <a href="Boutique2.html"><span class="pagination-btn active">2</span></a>
+                <a href="Boutique3.html"><span class="pagination-btn">3</span></a>
+            </div>
+        </main>
+    </div>
+ 
+    <!-- PIED DE PAGE -->
+    <footer>
+        &copy; 2026 Tech Avenir - Tous droits réservés.
+    </footer>
+    <script src="panier.js"></script>
+</body>
+</html>

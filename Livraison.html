@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <meta name="theme-color" content="#060b11">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tech Avenir - Livraison et paiement">
+    <meta property="og:description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+    <title>Tech Avenir - Livraison et paiement</title>
+    <link rel="stylesheet" href="styleBoutique.css">
+    <style>
+        .info-container { max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; color: #111111; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .info-container h2 { margin-bottom: 20px; }
+        .info-container h3 { margin: 24px 0 8px; color: #1e3a8a; }
+        .info-container p, .info-container li { line-height: 1.6; margin-bottom: 8px; }
+        .info-container ol { padding-left: 22px; }
+        .btn-contact { display: inline-block; margin-top: 16px; background: #25D366; color: #fff; padding: 12px 24px; border-radius: 6px; font-weight: 600; }
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 12px; padding: 14px 4%; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
+            .info-container { margin: 15px 10px; padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <div class="logo">TECH<span>AVENIR</span></div>
+        <nav>
+            <a href="PAGE2.html">Accueil</a>
+            <a href="Boutique1.html">Boutique</a>
+            <a href="Configuration.html">Configurations</a>
+            <a href="Livraison.html" class="active">Livraison</a>
+            <a href="Paiement.html">Paiement</a>
+            <a href="A_propos.html">À propos</a>
+            <a href="Configuration.html" class="nav-panier-link">
+                🛒 <span id="compteur-panier">0</span>
+            </a>
+        </nav>
+    </header>
+ 
+    <div class="info-container">
+        <h2>🚚 Livraison et paiement</h2>
+ 
+        <!-- À MODIFIER : remplacez les phrases ci-dessous par vos informations réelles
+             (zones livrées, frais, délais, modes de paiement, garantie). -->
+ 
+        <h3>Comment commander</h3>
+        <ol>
+            <li>Ajoutez vos produits au panier.</li>
+            <li>Ouvrez le panier et remplissez votre nom, votre téléphone et votre adresse.</li>
+            <li>Appuyez sur « Commander par WhatsApp », puis sur « Envoyer » dans WhatsApp.</li>
+            <li>Nous confirmons votre commande avec vous sur WhatsApp.</li>
+        </ol>
+ 
+        <h3>Livraison</h3>
+        <p>Nous livrons à l'adresse indiquée dans votre commande. Les frais et le délai dépendent de votre adresse : nous vous les confirmons sur WhatsApp avant toute livraison.</p>
+ 
+        <h3>Paiement</h3>
+        <p>Nous vous indiquons les modes de paiement disponibles au moment de la confirmation de votre commande sur WhatsApp.</p>
+ 
+        <h3>Garantie et questions</h3>
+        <p>Pour toute question sur un produit ou sa garantie, écrivez-nous sur WhatsApp avant d'acheter.</p>
+ 
+        <a class="btn-contact" href="https://wa.me/243890140749?text=Bonjour%20Tech%20Avenir%2C%20j'ai%20une%20question." target="_blank" rel="noopener">💬 Nous écrire sur WhatsApp</a>
+    </div>
+ 
+    <!-- PIED DE PAGE -->
+    <footer>
+        &copy; 2026 Tech Avenir - Tous droits réservés.
+    </footer>
+ 
+    <script src="panier.js"></script>
+</body>
+</html>

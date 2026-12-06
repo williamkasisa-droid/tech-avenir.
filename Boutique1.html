@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <title>Tech Avenir - Boutique</title>
+    <link rel="stylesheet" href="styleBoutique.css">
+</head>
+<body>
+ 
+    <header>
+        <div class="logo">TECH<span>AVENIR</span></div>
+        <nav>
+            <a href="PAGE2.html">Accueil</a>
+            <a href="Boutique1.html" class="active">Boutique</a>
+            <a href="Configuration.html">Configurations</a>
+            <a href="Livraison.html">Livraison</a>
+            <a href="Paiement.html">Paiement</a>
+            <a href="A_propos.html">À propos</a>
+            <a href="Configuration.html" class="nav-panier-link">
+                🛒 <span id="compteur-panier">0</span>
+            </a>
+        </nav>
+    </header>
+ 
+    <div class="shop-container">
+ 
+        <aside class="sidebar">
+            <div class="filter-section">
+                <div class="filter-title">Catégorie</div>
+                <select class="select-box">
+                    <option>Gaming / Bureautique</option>
+                </select>
+            </div>
+ 
+            <div class="filter-section">
+                <label class="filter-option">
+                    <input type="radio" name="cat" checked> <a href="Boutique1.html">PC Portables</a>
+                </label>
+                <label class="filter-option">
+                    <input type="radio" name="cat"> <a href="Boutique2.html">PC de Bureau</a>
+                </label>
+                <label class="filter-option">
+                    <input type="radio" name="cat"> <a href="Boutique3.html">Accessoires</a>
+                </label>
+            </div>
+ 
+ 
+            <div class="sidebar-divider"></div>
+ 
+            <div class="filter-section">
+                <div class="filter-title">Marque</div>
+                <select class="select-box">
+                    <option>Tous</option>
+                    <option>HP</option>
+                    <option>Dell</option>
+                    <option>Acer</option>
+                    <option>Asus</option>
+                    <option>MSI</option>
+                    <option>Lenovo</option>
+                    <option>Samsung</option>
+                    <option>Razer</option>
+                    <option>Apple</option>
+                    <option>Sony</option>
+                </select>
+            </div>
+ 
+            <div class="filter-section">
+                <div class="filter-title">Prix</div>
+                <div class="price-slider-container">
+                    <input type="range" class="range-slider" min="1000" max="3000" value="2500">
+                    <div class="price-labels">
+                        <span>$1899</span>
+                        <span>$2499</span>
+                    </div>
+                </div>
+            </div>
+ 
+            
+        </aside>
+ 
+        <main class="products-section">
+            <div class="products-grid">
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="stealth black 1.png" alt="Laptop"></div>
+                    <h3 class="product-title">Stealth Blade X</h3>
+                    <p class="product-desc">Core i9, RTX 4080</p>
+                    <div class="product-meta">
+                        <span class="product-price">$1899</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('stealth-x', 'Stealth Blade X', 1899)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Asus.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">Asus</h3>
+                    <p class="product-desc">Vivobook 15,6"</p>
+                    <div class="product-meta">
+                        <span class="product-price">$2499</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('asus-vivobook', 'Asus Vivobook', 2499)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Razer.jpeg" alt="Laptop"></div>
+                    <h3 class="product-title">Razer Blade 15</h3>
+                    <p class="product-desc">Modèle (RZ09-0369BF22)</p>
+                    <div class="product-meta">
+                        <span class="product-price">$2499</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('razer-15', 'Razer Blade 15', 2499)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Acer.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">Acer</h3>
+                    <p class="product-desc">Nitro 5, I9</p>
+                    <div class="product-meta">
+                        <span class="product-price">$1899</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('acer-nitro', 'Acer Nitro 5', 1899)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="stealth blade.png" alt="Laptop"></div>
+                    <h3 class="product-title">Stealth Blade X</h3>
+                    <p class="product-desc">Core i9, RTX 4080</p>
+                    <div class="product-meta">
+                        <span class="product-price">$1899</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('stealth-x-faible', 'Stealth Blade X (Faible)', 1899)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Msi-raider.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">MSI I9</h3>
+                    <p class="product-desc">Raider GE78HX 13 VI</p>
+                    <div class="product-meta">
+                        <span class="product-price">$1899</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('msi-raider', 'MSI Raider I9', 1899)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="samsung.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">Samsung Galaxy</h3>
+                    <p class="product-desc">ARM Windows 10</p>
+                    <div class="product-meta">
+                        <span class="product-price">$2499</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('samsung-galaxy', 'Samsung Galaxy', 2499)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="hp-elitebook.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">HP elitebook</h3>
+                    <p class="product-desc">Core i7, tactile</p>
+                    <div class="product-meta">
+                        <span class="product-price">$1899</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('hp-elitebook', 'HP Elitebook', 1899)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="monitor.jpg" alt="Moniteur"></div>
+                    <h3 class="product-title">hp Monitor M</h3>
+                    <p class="product-desc">Écran Gaming 4K</p>
+                    <div class="product-meta">
+                        <span class="product-price">$1899</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('hp-monitor', 'HP Monitor M', 1899)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Pc-portable-dell-inspiron-5406-i7-11e-gen-8go.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">Dell inspiron</h3>
+                    <p class="product-desc">5406/i9, 11ème GEN</p>
+                    <div class="product-meta">
+                        <span class="product-price">$2499</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('dell-inspiron', 'Dell Inspiron', 2499)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-box"><img src="windows.jpg" alt="Laptop"></div>
+                    <h3 class="product-title">windows laptop 2</h3>
+                    <p class="product-desc">Intel core i7</p>
+                    <div class="product-meta">
+                        <span class="product-price">$1599</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('windows-laptop', 'Windows Laptop 2', 1599)">Ajouter au Panier</button>
+                </div>
+                <!--produit 12-->
+            <div class="product-card">
+                    <div class="product-img-box"><img src="Lenovo-4.jpg" alt="PC Fixe"></div>
+                    <h3 class="product-title">Lenovo</h3>
+                    <p class="product-desc">Ideapad 3 15.6</p>
+                    <div class="product-meta">
+                        <span class="product-price">$2499</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Lenovo', 'Lenovo Ideapad 3', 2499)">Ajouter au Panier</button>
+                </div>
+ 
+            </div>
+ 
+          <!-- 5. SYSTEME DE PAGINATION (Bas) -->
+            <div class="pagination">
+                <span>Page:</span>
+                <a href="Boutique1.html"><span class="pagination-btn active">1</span></a>
+                <a href="Boutique2.html"><span class="pagination-btn">2</span>
+</a>                <a href="Boutique3.html"><span class="pagination-btn">3</span></a>
+            </div>
+        </main>
+    </div>
+ 
+    <!-- PIED DE PAGE -->
+    <footer>
+        &copy; 2026 Tech Avenir - Tous droits réservés.
+    </footer>
+ 
+    <script src="panier.js"></script>
+</body>
+</html>

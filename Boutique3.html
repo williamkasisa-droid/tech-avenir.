@@ -1,0 +1,255 @@
+I<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <title>Tech Avenir - Page Boutique</title>
+    <link rel="stylesheet" href="styleBoutique.css">    
+</head>
+<body>
+ 
+    <!-- 1. BARRE DE NAVIGATION -->
+    <header>
+        <div class="logo">TECH<span>AVENIR</span></div>
+        <nav>
+            <a href="PAGE2.html">Accueil</a>
+            <a href="Boutique1.html" class="active">Boutique</a>
+            <a href="Configuration.html">Configurations</a>
+            <a href="Livraison.html">Livraison</a>
+            <a href="Paiement.html">Paiement</a>
+            <a href="A_propos.html">À propos</a>
+            <a href="Configuration.html" class="panier-link">🛒
+                <span id="compteur-panier">0</span>
+            </a>
+               
+            </div>
+        </nav>
+    </header>
+ 
+    <!-- 2. TITRE BANNIÈRE -->
+    
+ 
+    <!-- ZONE PRINCIPALE DE LA BOUTIQUE -->
+    <div class="shop-container">
+ 
+        <!-- 3. SIDEBAR DES FILTRES (Gauche) -->
+        <aside class="sidebar">
+            <div class="filter-section">
+                <div class="filter-title">Catégorie</div>
+                <select class="select-box">
+                    <option>Gaming / Bureautique</option>
+                </select>
+            </div>
+ 
+            <div class="filter-section">
+                <label class="filter-option">
+                <a href="Boutique1.html"><input type="radio" name="cat" > PC Portables</a>
+                </label>
+                <label class="filter-option">
+                <a href="Boutique2.html"><input type="radio" name="cat" > PC de Bureau</a>
+                            </label>
+                <label class="filter-option">
+                <a href="Boutique3.html"><input type="radio" name="cat" checked> Accessoires</a>
+                </label>
+            </div>
+ 
+ 
+            <div class="sidebar-divider" style="border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;"></div>
+ 
+            <div class="filter-section">
+                <div class="filter-title">Marque</div>
+                <select class="select-box">
+                    <option>Tous</option>
+                    <option>HP</option>
+                    <option>Dell</option>
+                    <option>Acer</option>
+                    <option>Asus</option>
+                    <option>MSI</option>
+                    <option>Lenovo</option>
+                    <option>Samsung</option>
+                    <option>Razer</option>
+                    <option>Apple</option>
+                    <option>Sony</option>
+                </select>
+            </div>
+ 
+            <div class="filter-section">
+                <div class="filter-title">Prix</div>
+                <div class="price-slider-container">
+                    <input type="range" class="range-slider" min="1000" max="3000" value="2500">
+                    <div class="price-labels">
+                        <span>$1899</span>
+                        <span>$2499</span>
+                    </div>
+                </div>
+            </div>
+ 
+            
+        </aside>
+ 
+        <!-- 4. SECTION GRILLE DES PRODUITS (Droite) -->
+        <main class="products-section">
+            <div class="products-grid">
+               
+                <!-- Produit 1 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Souris gaming set (1).jpg" alt="souris"></div>
+                    <h3 class="product-title">Souris Gaming</h3>
+                    <p class="product-desc"></p>
+                    <div class="product-meta">
+                        <span class="product-price">$95</span>
+                        <span class="stock-status stock-in">Faible stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Souris', 'Souris Gaming', 95)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 2 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Air pods.jpg" alt="Air pods"></div>
+                    <h3 class="product-title">Air Pods</h3>
+                    <p class="product-desc">AirPods Pro</p>
+                    <div class="product-meta">
+                        <span class="product-price">$30</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('AirPods', 'AirPods Pro', 30)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 3 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Encintes.jpg" alt="Enceintes paire"></div>
+                    <h3 class="product-title">Enceintes Actives</h3>
+                    <p class="product-desc">FENRIS A4 paire</p>
+                    <div class="product-meta">
+                        <span class="product-price">$50</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Enceintes', 'Enceintes Actives', 50)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 4 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="disque dur.jpg" alt="Disque dur"></div>
+                    <h3 class="product-title">Disque Dur externe</h3>
+                    <p class="product-desc">capacité 1To</p>
+                    <div class="product-meta">
+                        <span class="product-price">$100</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('DisqueDur', 'Disque Dur 1TO', 100)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 5 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="casques.webp" alt="casques"></div>
+                    <h3 class="product-title">Sony casques</h3>
+                    <p class="product-desc">INZONE H6 Air</p>
+                    <div class="product-meta">
+                        <span class="product-price">$19</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Sony', 'Sony Casques', 19)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 6 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="composant GPU.jpg" alt="composant GPU"></div>
+                    <h3 class="product-title">Composants GPU</h3>
+                    <p class="product-desc"></p>
+                    <div class="product-meta">
+                        <span class="product-price">$90</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('GPU', 'Composants GPU', 90)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 7 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Accessoires.jpg" alt="Accessoirs"></div>
+                    <h3 class="product-title">6 Accessoires</h3>
+                    <p class="product-desc"></p>
+                    <div class="product-meta">
+                        <span class="product-price">$50</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('6 Accessoir', '6 accessoires', 50)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 8 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="Aptateur.jpg" alt="adaptateur"></div>
+                    <h3 class="product-title">Docking Station </h3>
+                    <p class="product-desc">Dell 470-AFKL Adapter</p>
+                    <div class="product-meta">
+                        <span class="product-price">$18</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Docking station', 'Docking station Dell', 18)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 9 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="chargeur.jpg" alt="chargeur"></div>
+                    <h3 class="product-title">Chargeur PC</h3>
+                    <p class="product-desc">Tous</p>
+                    <div class="product-meta">
+                        <span class="product-price">$9</span>
+                        <span class="stock-status stock-in">En Stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Chargeur Pc', 'chargeur PC', 9)">Ajouter au Panier</button>
+                </div>
+ 
+                <!-- Produit 10 -->
+                <div class="product-card">
+                    <div class="product-img-box"><img src="imprimantes.jpg" alt="imprimantes"></div>
+                    <h3 class="product-title">Imprimantes</h3>
+                    <p class="product-desc">toutes</p>
+                    <div class="product-meta">
+                        <span class="product-price">$299</span>
+                        <span class="stock-status stock-low">En stock</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Imprimentes', 'Imprimante', 299)">Ajouter au Panier</button>
+                </div>
+            <!--produit 11-->
+            <div class="product-card">
+                    <div class="product-img-box"><img src="volant-de-course-avec-pedales-logitech-g-g923-pour-pc-playstation-4-et-5-450x450.jpg" alt="PC Fixe"></div>
+                    <h3 class="product-title">Volant de course</h3>
+                    <p class="product-desc"></p>
+                    <div class="product-meta">
+                        <span class="product-price">$29</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('volent', 'Volant de course', 29)">Ajouter au Panier</button>
+                </div>
+                <!--produit 12-->
+            <div class="product-card">
+                    <div class="product-img-box"><img src="brouillon-auto.jpg" alt="kit gamer"></div>
+                    <h3 class="product-title">Kit Gamer accessoires</h3>
+                    <p class="product-desc"></p>
+                    <div class="product-meta">
+                        <span class="product-price">$260</span>
+                        <span class="stock-status stock-low">Stock Faible</span>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Kit Gamer accessoires', 'Kit Gamer accessoires', 260)">Ajouter au Panier</button>
+                </div>
+ 
+            </div>
+            
+            <!-- 5. SYSTEME DE PAGINATION (Bas) -->
+            <div class="pagination">
+                <span>Page:</span>
+                <a href="Boutique1.html"><span class="pagination-btn ">1</span></a>
+                <a href="Boutique2.html"><span class="pagination-btn ">2</span></a>
+                <a href="Boutique3.html"><span class="pagination-btn active">3</span></a>
+            </div>
+        </main>
+    </div>
+ 
+    <!-- PIED DE PAGE -->
+    <footer>
+        &copy; 2026 Tech Avenir - Tous droits réservés.
+    </footer>
+    <script src="panier.js"></script>
+</body>
+</html>

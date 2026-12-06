@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <meta name="theme-color" content="#060b11">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tech Avenir - Votre Panier">
+    <meta property="og:description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💻%3C/text%3E%3C/svg%3E">
+    <title>Tech Avenir - Votre Panier</title>
+    <link rel="stylesheet" href="styleBoutique.css">
+    <style>
+        /* Styles spécifiques pour la page panier/configuration */
+        .cart-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #ffffff;
+            color: #111111;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .cart-table th, .cart-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-table th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        .total-container {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .btn-clear {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-order {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+ 
+        .qte-box { display:inline-flex; align-items:center; gap:8px; }
+        .qte-btn { width:30px; height:30px; border:1px solid #ccc; background:#f8f9fa; border-radius:5px; cursor:pointer; font-size:1.1rem; }
+        .btn-suppr { background:none; border:none; cursor:pointer; font-size:1.2rem; }
+        .form-commande { margin-top:30px; padding-top:20px; border-top:2px solid #eee; }
+        .form-commande h3 { margin-bottom:15px; }
+        .form-commande input, .form-commande textarea { width:100%; padding:10px; margin-bottom:12px; border:1px solid #ccc; border-radius:5px; font-size:1rem; box-sizing:border-box; }
+        .btn-whatsapp { background:#25D366; color:#fff; border:none; padding:12px 24px; border-radius:5px; font-size:1rem; cursor:pointer; width:100%; }
+        .note-livraison { color:#555; font-size:0.9rem; margin-bottom:12px; }
+        .note-livraison a { color:#2563eb; text-decoration:underline; }
+        .erreur-form { color:#dc3545; margin-bottom:10px; display:none; }
+        .table-scroll { overflow-x:auto; }
+ 
+        /* ===== VERSION MOBILE ===== */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 12px; padding: 14px 4%; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
+            .cart-container { margin: 15px 10px; padding: 12px; }
+            .cart-table th, .cart-table td { padding: 8px; font-size: 14px; }
+            .cart-actions { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <div class="logo">TECH<span>AVENIR</span></div>
+        <nav>
+            <a href="PAGE2.html">Accueil</a>
+            <a href="Boutique1.html">Boutique</a>
+            <a href="Configuration.html" class="active">Configurations</a>
+            <a href="Livraison.html">Livraison</a>
+            <a href="Paiement.html">Paiement</a>
+            <a href="A_propos.html">À propos</a>
+            <a href="Configuration.html" class="nav-panier-link">
+                🛒 <span id="compteur-panier">0</span>
+            </a>
+        </nav>
+    </header>
+ 
+    <div class="cart-container">
+        <h2>🛒 Votre Panier / Configuration</h2>
+       
+        <div id="zone-panier">
+            <p id="statut-chargement">Chargement de votre configuration...</p>
+        </div>
+    </div>
+ 
+        <!-- PIED DE PAGE -->
+    <footer>
+        &copy; 2026 Tech Avenir - Tous droits réservés.
+    </footer>
+ 
+    <script src="produits.js"></script>
+    <script src="panier.js"></script>
+    <script>
+        function afficherPanierFichierConfiguration() {
+            const zone = document.getElementById('zone-panier');
+            const panier = panierActualise();
+            if (!zone) return;
+ 
+            if (panier.length === 0) {
+                zone.innerHTML = `
+                    <div class="empty-message">
+                        <p>Votre panier est vide pour le moment.</p><br>
+                        <a href="Boutique1.html" style="color:#3498db; text-decoration:underline;">Retourner à la boutique</a>
+                    </div>`;
+                return;
+            }
+ 
+            let html = `<div class="table-scroll"><table class="cart-table">
+                <thead><tr><th>Produit</th><th>Prix unitaire</th><th>Quantité</th><th>Total</th><th></th></tr></thead><tbody>`;
+            let totalGlobal = 0;
+ 
+            panier.forEach((p, i) => {
+                const totalProduit = p.prix * p.quantite;
+                totalGlobal += totalProduit;
+                html += `<tr>
+                    <td><strong>${p.nom}</strong></td>
+                    <td>$${p.prix}</td>
+                    <td><span class="qte-box">
+                        <button class="qte-btn" onclick="changerQuantite(${i}, -1)">−</button>
+                        ${p.quantite}
+                        <button class="qte-btn" onclick="changerQuantite(${i}, 1)">+</button>
+                    </span></td>
+                    <td>$${totalProduit}</td>
+                    <td><button class="btn-suppr" title="Supprimer" onclick="supprimerArticle(${i})">🗑️</button></td>
+                </tr>`;
+            });
+ 
+            html += `</tbody></table></div>
+                <div class="total-container">Total Global : $${totalGlobal}</div>
+ 
+                <div class="form-commande">
+                    <h3>Vos informations de livraison</h3>
+                    <p class="note-livraison">Les frais et le délai de livraison vous sont confirmés sur WhatsApp. <a href="Livraison.html">Infos livraison</a></p>
+                    <input type="text" id="client-nom" placeholder="Votre nom complet">
+                    <input type="tel" id="client-tel" placeholder="Votre numéro de téléphone">
+                    <textarea id="client-adresse" rows="2" placeholder="Votre adresse de livraison"></textarea>
+                    <p class="erreur-form" id="erreur-form">Veuillez remplir tous les champs.</p>
+                    <button class="btn-whatsapp" onclick="commanderParWhatsApp()">✅ Commander par WhatsApp</button>
+                </div>
+ 
+                <div class="cart-actions">
+                    <button class="btn-clear" onclick="viderLePanierComplet()">🗑️ Vider le panier</button>
+                </div>`;
+            zone.innerHTML = html;
+        }
+ 
+        function changerQuantite(index, delta) {
+            const panier = lirePanier();
+            if (!panier[index]) return;
+            panier[index].quantite += delta;
+            if (panier[index].quantite <= 0) panier.splice(index, 1);
+            sauverPanier(panier);
+            mettreAJourCompteurPanier();
+            afficherPanierFichierConfiguration();
+        }
+ 
+        function supprimerArticle(index) {
+            const panier = lirePanier();
+            panier.splice(index, 1);
+            sauverPanier(panier);
+            mettreAJourCompteurPanier();
+            afficherPanierFichierConfiguration();
+        }
+ 
+        function viderLePanierComplet() {
+            if (confirm("Voulez-vous vraiment vider tout votre panier ?")) {
+                sauverPanier([]);
+                mettreAJourCompteurPanier();
+                afficherPanierFichierConfiguration();
+            }
+        }
+ 
+        function commanderParWhatsApp() {
+            const nom = document.getElementById('client-nom').value.trim();
+            const tel = document.getElementById('client-tel').value.trim();
+            const adresse = document.getElementById('client-adresse').value.trim();
+            const erreur = document.getElementById('erreur-form');
+ 
+            if (!nom || !tel || !adresse) {
+                erreur.style.display = 'block';
+                return;
+            }
+            erreur.style.display = 'none';
+ 
+            const panier = panierActualise();
+            let total = 0;
+            let message = "🛒 *Nouvelle commande - Tech Avenir*\n\n";
+            panier.forEach(p => {
+                const t = p.prix * p.quantite;
+                total += t;
+                message += "• " + p.nom + " x" + p.quantite + " = $" + t + "\n";
+            });
+            message += "\n*Total : $" + total + "*\n\n";
+            message += "🚚 Livraison : frais à confirmer\n";
+            message += "👤 Nom : " + nom + "\n";
+            message += "📞 Téléphone : " + tel + "\n";
+            message += "📍 Adresse : " + adresse;
+ 
+            const lien = "https://wa.me/" + 243890140749 + "?text=" + encodeURIComponent(message);
+            window.open(lien, "_blank");
+ 
+            // On vide le panier une fois la commande envoyée
+            sauverPanier([]);
+            mettreAJourCompteurPanier();
+            afficherPanierFichierConfiguration();
+        }
+ 
+        document.addEventListener('DOMContentLoaded', afficherPanierFichierConfiguration);
+    </script>
+</body>
+</html>

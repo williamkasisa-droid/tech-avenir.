@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tech Avenir : PC portables, PC de bureau et accessoires informatiques. Commandez facilement par WhatsApp.">
+    <title>Tech Avenir - Boutique</title>
+    <link rel="stylesheet" href="stylePAGE2.css">
+</head>
+<body>
+ 
+    <header>
+        <div class="logo">TECH<span>AVENIR</span></div>
+        <nav>
+            <a href="PAGE2.html" class="active">Accueil</a>
+            <a href="Boutique1.html">Boutique</a>
+            <a href="Configuration.html">Configurations</a>
+            <a href="Livraison.html">Livraison</a>
+            <a href="Paiement.html">Paiement</a>
+            <a href="A_propos.html">À propos</a>
+            <a href="Configuration.html" class="panier-link">🛒
+                <span id="compteur-panier">0</span>
+            </a>
+        </nav>
+    </header>
+ 
+    <div class="container">
+       
+        <section class="hero-banner">
+            <div class="hero-text">
+                <h2>Le futur de la tech,<br>à portée de clic.</h2>
+                <a href="Boutique1.html" class="hero-btn">Découvrir nos PC</a>
+            </div>
+            
+        </section>
+ 
+        <section>
+            <h2 class="section-title">Nos Catégories</h2>
+            <div class="categories-grid">
+               
+                <div class="category-card">
+                    <div class="category-info">
+                        <h3>PC GAMER</h3>
+                        <a href="Boutique1.html" class="category-link">[Voir la gamme]</a>
+                    </div>
+                    <div class="category-img">
+                        <img src="gaming pc.jpg" alt="PC Gamer" width="300">
+                    </div>
+                </div>
+ 
+                <div class="category-card">
+                    <div class="category-info">
+                        <h3>PC PORTABLES</h3>
+                        <a href="Boutique1.html" class="category-link">[Voir la gamme]</a>
+                    </div>
+                    <div class="category-img">
+                        <img src="pc portable.jpg" alt="PC Portable">
+                    </div>
+                </div>
+ 
+                <div class="category-card">
+                    <div class="category-info">
+                        <h3>PC DE BUREAU</h3>
+                        <a href="Boutique2.html" class="category-link">[Voir la gamme]</a>
+                    </div>
+                    <div class="category-img">
+                        <img src="PC DU BUREAU.jpg" alt="PC de Bureau">
+                    </div>
+                </div>
+ 
+            </div>
+        </section>
+ 
+        <section>
+            <h2 class="section-title">Produits Phare / Promotions</h2>
+            <div class="products-grid">
+               
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="Gamer elite.jpg" alt="Gamer Elite">
+                    </div>
+                    <h4 class="product-name">Gamer Elite</h4>
+                    <p class="product-specs">Intel i7 / 16Go</p>
+                    <p class="product-price">Prix : 500$</p>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Gamer', 'Gamer Elite Intel i7', 500)">Ajouter au Panier</button>
+                    
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="station.jpg" alt="Station de Travail">
+                    </div>
+                    <h4 class="product-name">Station de Travail</h4>
+                    <p class="product-specs">Ryzen 7 / 32Go</p>
+                    <p class="product-price">Prix : 709$</p>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('Station de travail', 'Station de travail Ryzen', 709)">Ajouter au Panier</button>
+                </div>
+ 
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="utrabook.jpg" alt="UltraBook M3">
+                    </div>
+                    <h4 class="product-name">UltraBook M3</h4>
+                    <p class="product-specs">M3 Chip / 8Go</p>
+                    <p class="product-price">Prix : 100$</p>
+                    <button class="add-to-cart-btn" onclick="ajouterAuPanier('UltraBook', 'UltraBook M3', 100)">Ajouter au Panier</button>
+                </div>
+ 
+            </div>
+        </section>
+ 
+    </div>
+ 
+    <footer>
+        &copy; 2026 Tech Avenir - Tous droits réservés. | <a href="#">Liens utiles</a>
+    </footer>
+    <script src="panier.js"></script>
+</body>
+</html>
